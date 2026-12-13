@@ -3234,21 +3234,21 @@ var SHARE_URL='https://huyi7527.github.io/mlxd';
   var KEY='mlxd_notice_read';
   var CHANNELS=[
     {id:'update', ic:'📢', nm:'更新公告', sub:'版本改动的详细说明', msgs:[
-      {id:'2026-12-13-7', t:'v1.1 更新公告 · 2026-12-13 15:40:18', d:'今天 15:40',
+      {id:'2026-12-13-9', t:'v1.1 更新公告 · 2026-12-13 17:48:02', d:'今天 17:48',
        body:[
-        ['<b>本次更新汇总</b>（对比上一版）：版本号仍是 <b>v1.1</b>。','title'],
-        ['<b>① 菜单顺序调整</b><br>个人档案、活动倒计时、错题本、译站、公告之家、分享给好友、留言反馈、退出登录、<b>设置（最后一项）</b>。','b'],
-        ['<b>② 朗读彻底修好</b><br>错题本、译站之前一检测到设备没系统语音就直接报「不支持朗读」，等于放弃了。现在<b>先播在线真人发音</b>（英文单词、中文句子都行），只有在线失败才退回系统语音；中文结果按标点自动分段朗读（每段三四秒，比整段可靠得多），没听到还能再点一次重读。微信、电脑都能出声。','b'],
-        ['<b>③ 译站拍照升级</b><br>拍照或从相册选图后：显示图片预览、可重新选择或移除；识别进度实时显示，识别到的文字自动填进输入框、可手动修改再翻译；识别失败会提示换图或手输。整句翻译换成了国内更稳的接口，网络抖动会自动重试，仍失败可点「再试一次」。','b'],
-        ['<b>④ 错题本入口更直观</b><br>菜单里直接显示「几个错题」，没有就是「没有错题」；点进去按错误次数排序，可朗读、看详情、连读、清空。','b'],
-        ['<b>⑤ 四级大纲写细</b><br>补上考试性质、710 分与 425 分、词汇与语法要求、四大题型的分值时长与失分点、四周备考路线、每天 15 分钟用法。','b'],
-        ['<b>⑥ 作战攻略同步</b><br>按现在的游戏重写：五种玩法与 12 关百分制、18 位角色与加成、金币护甲军衔、幸运补给、错题本与译站、档案与倒计时、证书与战绩分享。','b'],
-        ['<b>⑦ 其他</b><br>纪念日已加入二十四节气；倒计时天数大字号、时分秒小字每秒走动；对局左上角头像可直接进档案；默认名「贪吃的莲莲」改名提醒保留。','b'],
-        ['想加功能或遇到 bug，用「留言反馈」写给我。','b']
+        ['<b>和昨天那版比，最大的变化是角色</b>','title'],
+        ['昨天这版只有 <b>4 个角色</b>，现在是 <b>18 个</b>——这是这一轮最大的改动了。版本号还是 v1.1，12 关、679 词、满分 100 都没变。下面按“昨天是什么样、现在是什么样”逐块说。','b'],
+        ['<b>一、角色：4 位 → 18 位</b><br>新增 14 位：美食品鉴家、星轨工程师、本草医者、青衿学士、咖啡主理、侧写侦探、弦上舞者、代码骑士、园艺师、电台主播、插画师、茶艺师、天文观测员、飞行员；原来的战术官、学院生、机甲兵、追风者保留。<br>每位都有独立立绘（按同一张生活照重绘，风格统一）和不同加成，例如战术官护甲 110、学院生金币 +20%、机甲兵扣血 -20%、追风者每关回血 10。开局选人时能横向翻看全部 18 个，选谁都能玩完整 12 关。','b'],
+        ['<b>二、界面与导航</b><br>昨天头像菜单是六项、顺序也乱；现在九项，<b>设置固定放最后</b>，公告之家、分享给好友、留言反馈依次往前排。对局里以前点不到头像，现在点左上角头像直接进个人档案，也不再挂那个挡住进度的浮动按钮。活动倒计时改成天数大字、具体时间小字精确到时分秒并每秒走动。','b'],
+        ['<b>三、学习工具</b><br>昨天没有错题本；现在答错自动收录，菜单里直接显示错词数量，没有就写「没有错题」，进去能排序、朗读、看搭配例句、连读、清空。<br>译站以前必须先点「英→汉 / 汉→英」；现在按你输入的内容自动判断方向，还加了拍照和相册识别、图片预览、译文点一下就能读。四级大纲从几行字补成七节（分值、题型、失分点、四周路线），作战攻略按现在的界面重写。','b'],
+        ['<b>四、朗读</b><br>昨天错题本和译站一检测到设备没系统语音就直接报「不支持」，等于静音；而且中文音频是低采样格式，手机常常识别不了。现在中文先用手机自带语音念，念不出来再换在线发音，英文走有道真人发音；音源失败会自动重试，中文长句按标点分段读，播放器也挂进页面里。只有真的出声才提示「正在朗读」。','b'],
+        ['<b>五、档案与记录</b><br>个人档案新增四级通过率（最好成绩、最近一次、正确率）和活动倒计时；头像可以从相册或拍照更换；每局结束的战绩能存成海报到本机，从右上角分享出去是邀请、不带分数。','b'],
+        ['<b>六、首页</b><br>纪念日从零星几条补齐全年，并加入二十四节气；当天金色高亮，平时显示下一个纪念日还有几天。','b'],
+        ['有想加的角色、功能或者遇到 bug，点「留言反馈」写给我，会直接发到开发者邮箱。','b']
        ]}
     ]},
     {id:'daily', ic:'📌', nm:'日常公告', sub:'活动提醒与使用小贴士', msgs:[
-      {id:'daily-2026-12-13', t:'期末与寒假提醒', d:'今天 09:00',
+      {id:'daily-2026-12-13', dft:1, t:'期末与寒假提醒', d:'常驻',
        body:[
         ['日常公告会放一些不涉及版本的小提醒。','title'],
         ['<b>倒计时</b>：可以在「活动倒计时」里加期末考、四六级、放假回家的日子，每次登录会弹一次剩余天数，5 秒自动收起。','b'],
@@ -3260,8 +3260,8 @@ var SHARE_URL='https://huyi7527.github.io/mlxd';
   function readIds(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')||[]}catch(e){return []}}
   function saveRead(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
   function allMsgs(){var out=[];CHANNELS.forEach(function(c){c.msgs.forEach(function(m){out.push(m)})});return out}
-  function unreadOf(ch){var r=readIds();return ch.msgs.filter(function(m){return r.indexOf(m.id)<0}).length}
-  function unreadAll(){return allMsgs().filter(function(m){return readIds().indexOf(m.id)<0}).length}
+  function unreadOf(ch){var r=readIds();return ch.msgs.filter(function(m){return !m.dft&&r.indexOf(m.id)<0}).length}
+  function unreadAll(){return allMsgs().filter(function(m){return !m.dft&&readIds().indexOf(m.id)<0}).length}
   window.noticeUnread=unreadAll;
   var pop=$('noticePop'),dot=$('noticeDot');
   var listEl=$('npList'),detEl=$('npDetail'),titleEl=$('npTitle'),metaEl=$('npMeta');
@@ -4245,7 +4245,11 @@ function _playOne(url,wait){
     }
     try{
       a=new Audio();a.preload='auto';a.volume=1;
-      try{a.setAttribute('playsinline','');a.setAttribute('webkit-playsinline','')}catch(e){}
+      try{
+        a.setAttribute('playsinline','');a.setAttribute('webkit-playsinline','');
+        a.style.cssText='position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none';
+        document.body.appendChild(a);
+      }catch(e){}
       _liveA.push(a);if(_liveA.length>10)_liveA.shift();
       a.onplaying=function(){var okd=true;try{okd=isFinite(a.duration)&&a.duration>0.2}catch(e){okd=false}fin(okd)};
       a.onerror=function(){fin(false)};
@@ -4311,6 +4315,7 @@ function speakTxt(t,lang){
     try{
       var synth=window.speechSynthesis;if(!synth)return false;
       if(!_voices.length)loadVoices();
+      var pool=(_voices&&_voices.length?_voices:(synth.getVoices()||[]));
       try{synth.resume()}catch(e){}
       try{synth.cancel()}catch(e){}
       var u=new SpeechSynthesisUtterance(txt.slice(0,300));
@@ -4320,17 +4325,45 @@ function speakTxt(t,lang){
       synth.speak(u);return true;
     }catch(e){return false}
   }
-  /* 中文长句：切段逐段读，比整段可靠得多 */
+  function sayNow(){toast('▶ 正在朗读 · '+(zh?'中文':'英文'))}
+  function fail(){toast((zh?'中文':'英文')+'发音没能加载 · 检查网络后重试，或长按文字用系统朗读')}
+  /* 中文长句：先让设备语音整段念，念不出来再切段用在线音源 */
   if(zh&&short.length>32){
-    speakList(_zhSeg(short),'zh-CN');
-    toast('正在朗读 · 中文');
+    if(sysSay()){
+      setTimeout(function(){
+        if(tk!==_spkTok)return;
+        var talking=false;
+        try{talking=!!(window.speechSynthesis.speaking||window.speechSynthesis.pending)}catch(e){}
+        if(talking){sayNow();return}
+        toast('正在朗读 · 中文（分段）');
+        speakList(_zhSeg(short),'zh-CN',function(allFail){if(allFail&&tk===_spkTok)fail()});
+      },1300);
+      return;
+    }
+    toast('正在朗读 · 中文（分段）');
+    speakList(_zhSeg(short),'zh-CN',function(allFail){if(allFail&&tk===_spkTok)fail()});
     return;
   }
-  _playSeq(_urlsFor(short.slice(0,zh?80:120),zh),6500).then(function(a){
-    if(tk!==_spkTok)return;
-    if(!a&&!sysSay())toast('没听到声音 · 点一下再试一次');
-  });
-  toast('正在朗读 · '+(zh?'中文':'英文'));
+  function online(){
+    toast('正在加载发音…');
+    _playSeq(_urlsFor(short.slice(0,zh?90:120),zh),6500).then(function(a){
+      if(tk!==_spkTok)return;
+      if(a){sayNow();return}
+      fail();
+    });
+  }
+  /* 中文：先在点击手势里用设备语音念（苹果/多数安卓微信都带中文语音），1.3 秒没动静再走在线 */
+  if(zh&&sysSay()){
+    setTimeout(function(){
+      if(tk!==_spkTok)return;
+      var talking=false;
+      try{talking=!!(window.speechSynthesis.speaking||window.speechSynthesis.pending)}catch(e){}
+      if(talking){sayNow();return}
+      online();
+    },1300);
+    return;
+  }
+  online();
 }
 function renderWrong(){
   var box=$('wrList');if(!box)return;
@@ -4361,17 +4394,17 @@ if($('wrClear'))$('wrClear').addEventListener('click',function(){
   WRN.length=0;wrSave();renderWrong();wrCount();toast('错题本已清空');
 });
 var _qA=null;
-function speakList(list,lang){
-  var zh=(lang||'en-US').indexOf('zh')===0, i=0, tk=(++_spkTok);
+function speakList(list,lang,onEnd){
+  var zh=(lang||'en-US').indexOf('zh')===0, i=0, tk=(++_spkTok), played=0;
   function next(){
     if(tk!==_spkTok)return;
-    if(i>=list.length){_qA=null;return}
+    if(i>=list.length){_qA=null;if(onEnd)onEnd(played===0);return}
     var w=String(list[i++]).trim();
     if(!w){next();return}
     _playSeq(_urlsFor(w.slice(0,zh?80:60),zh),6000).then(function(a){
       if(tk!==_spkTok)return;
       if(!a){setTimeout(next,120);return}
-      _qA=a;
+      played++;_qA=a;
       var moved=false;
       function go(){if(moved)return;moved=true;setTimeout(next,120)}
       try{a.onended=go}catch(e){}
@@ -4444,7 +4477,7 @@ function trRemote(q,from,to){
   wearTrOut('<span style="color:rgba(232,244,255,.6)">正在翻译…</span>');
   var zh2en=(from.indexOf('zh')===0);
   var sl=zh2en?'zh-CN':'en', tl=zh2en?'en':'zh-CN';
-  var A='https://cn.apihz.cn/api/zici/fanyi.php?id=88888888&key=88888888&type='+(zh2en?2:1)+'&words='+encodeURIComponent(q.slice(0,400));
+  var A='https://cn.apihz.cn/api/zici/fanyi.php?id=88888888&key=88888888&type='+(zh2en?2:1)+'&words='+encodeURIComponent(q.slice(0,400))+'&_t='+Date.now();
   var M='https://api.mymemory.translated.net/get?q='+encodeURIComponent(q.slice(0,300))+'&langpair='+sl+'|'+tl;
   var landed=false;
   function bad(t){return !t||!String(t).trim()||/MYMEMORY WARNING|QUERY LENGTH|INVALID|USE ALL AVAILABLE|接口|错误/i.test(t)}
@@ -4485,20 +4518,23 @@ function trRemote(q,from,to){
       if(n>0){setTimeout(function(){viaA(n-1)},1000)}else{viaM()}
     });
   }
-  viaA(2);
+  viaA(3);
 }
+function _langOf(t){return /[\u4e00-\u9fa5]/.test(String(t||''))?'zh-CN':'en-US'}
 function trGo(){
   var q=($('trIn').value||'').trim();
   if(!q){toast('先输入要翻译的内容');$('trIn').focus();return}
-  if(TR_MODE==='en2zh'){
+  /* 自动识别语言：输入中文就中译英，输入英文就英译中，不用先点上面的方向 */
+  var cn=/[\u4e00-\u9fa5]/.test(q);
+  if(cn&&TR_MODE!=='zh2en')trSetMode('zh2en');
+  if(!cn&&TR_MODE!=='en2zh')trSetMode('en2zh');
+  if(!cn){
     var en=localEn(q);
     if(en){trRenderLocal(en);return}
-    if(/^[a-zA-Z\-' ]+$/.test(q)){
-      trRemote(q,'en','zh-CN');
-    }else trRemote(q,'en','zh-CN');
+    trRemote(q,'en','zh-CN');
   }else{
     var list=localZh(q);
-    if(list.length&&q.length<=8){trRenderZhList(list);return}
+    if(list.length&&q.length<=6){trRenderZhList(list);return}
     trRemote(q,'zh-CN','en');
   }
 }
@@ -4515,11 +4551,11 @@ Array.prototype.forEach.call(document.querySelectorAll('#ovTrans .trTabs button'
 if($('trGo'))$('trGo').addEventListener('click',function(){sfxTap();trGo()});
 if($('trSpeakIn'))$('trSpeakIn').addEventListener('click',function(){
   var q=($('trIn').value||'').trim();if(!q){toast('先输入内容');return}
-  speakTxt(q,TR_MODE==='en2zh'?'en-US':'zh-CN');
+  speakTxt(q,_langOf(q));
 });
 if($('trSpeakOut'))$('trSpeakOut').addEventListener('click',function(){
-  if(!TR_LAST){toast('还没有结果');return}
-  speakTxt(TR_LAST,TR_MODE==='en2zh'?'zh-CN':'en-US');
+  if(!TR_LAST){toast('先点「翻译」出结果，再读结果');return}
+  speakTxt(TR_LAST,_langOf(TR_LAST));
 });
 if($('trIn'))$('trIn').addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();trGo()}});
 function trPrevShow(url){
