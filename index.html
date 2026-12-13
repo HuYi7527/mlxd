@@ -1244,6 +1244,45 @@ html[data-fs="s"] .ti{font-size:clamp(38px,11vw,76px)}
  background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.16) 47%,rgba(var(--ar),.22) 52%,transparent 62%);
  background-size:260% 100%;animation:cardSheen 3.4s ease-in-out .35s 2}
 @keyframes cardSheen{0%{background-position:180% 0}100%{background-position:-80% 0}}
+
+/* ---------- 天气 / 温馨提醒 ---------- */
+#btnWx{margin-top:10px;padding:11px 18px;font-size:12.5px;letter-spacing:.18em;border-radius:6px}
+.ovWx{max-width:min(380px,92vw)}
+.wxTop{display:flex;align-items:center;gap:12px;margin:4px 0 10px}
+.wxIco{font-size:38px;line-height:1}
+.wxT{font-size:34px;font-weight:800;letter-spacing:-1px;font-family:inherit}
+.wxT small{font-size:14px;font-weight:600;opacity:.7;margin-left:2px}
+.wxMeta{font-size:11.5px;line-height:1.6;color:rgba(232,244,255,.62)}
+.wxLine{display:flex;justify-content:space-between;font-size:12.5px;padding:7px 0;border-top:1px solid rgba(255,255,255,.08)}
+.wxLine b{font-weight:700;color:#fff}
+.wxBox{margin-top:10px;padding:10px 12px;border-radius:6px;background:rgba(var(--ar),.12);border:1px solid rgba(var(--ar),.3);font-size:12.5px;line-height:1.75;text-align:left}
+.wxBox em{font-style:normal;color:var(--gold)}
+.wxCity{display:flex;gap:8px;margin-top:10px}
+.wxCity input{flex:1;padding:9px 11px;font-size:12.5px;border-radius:6px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.35);color:#eaf6ff}
+.wxCity button{padding:9px 14px;font-size:12px;border-radius:6px;border:1px solid rgba(var(--ar),.5);background:rgba(var(--ar),.16);color:#9df0ff}
+#tipPop{position:fixed;inset:0;z-index:96;display:none;align-items:flex-start;justify-content:center;padding:60px 18px 0;
+ background:radial-gradient(120% 60% at 50% 0%,rgba(0,0,0,.55),rgba(0,0,0,.28) 60%,transparent)}
+#tipPop.on{display:flex}
+#tipCard{width:min(360px,92vw);border-radius:14px;padding:18px 18px 16px;position:relative;
+ background:linear-gradient(155deg,rgba(32,44,66,.98),rgba(16,24,38,.99));
+ border:1px solid rgba(var(--ar),.55);box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 40px rgba(var(--ar),.25);
+ transform:translateY(-140vh)}
+#tipPop.on #tipCard{animation:tipDrop 1s cubic-bezier(.18,.9,.24,1.04) forwards}
+@keyframes tipDrop{
+ 0%{transform:translateY(-150vh) rotate(-4deg) scale(.94);opacity:0}
+ 55%{opacity:1}
+ 78%{transform:translateY(16px) rotate(1.2deg) scale(1)}
+ 100%{transform:translateY(0) rotate(0) scale(1)}
+}
+#tipCard h4{font-size:13px;letter-spacing:.2em;color:var(--gold);margin:0 0 8px;font-weight:800}
+#tipCard .tipBody{font-size:13.5px;line-height:1.85;color:#e8f4ff}
+#tipCard .tipBody b{color:#fff}
+#tipX{position:absolute;right:10px;top:8px;width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,.18);
+ background:rgba(255,255,255,.06);color:#cfe6ff;font-size:14px;line-height:1}
+#tipCard .tipLine{height:3px;margin-top:12px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+#tipCard .tipLine i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--cyan2),var(--gold));transform-origin:left}
+#tipPop.on .tipLine i{animation:tipBar 5s linear forwards}
+@keyframes tipBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 </style>
 </head>
 <body>
@@ -1262,6 +1301,8 @@ html[data-fs="s"] .ti{font-size:clamp(38px,11vw,76px)}
     <button class="cta" id="btnEnter">开始行动</button>
     <button class="cta twin" id="btnStudy1">学而时习之</button>
   </div>
+  <button class="cta ghost" id="btnWx">🌤 今日天气 · 穿衣提醒</button>
+
   <div class="tip">v1.1 · 679 词 · 12 关 · 满分 100</div>
 </section>
 
@@ -2445,6 +2486,242 @@ var gRead=false,gDwell=false;
       function(){show('v-guide');$('guideScroll').scrollTop=0});
   });
 })();
+
+/* ---------- 天气与温馨小提醒 ---------- */
+
+/* 常见城市坐标，用于把定位点翻成城市名（离线可用） */
+var CITY_TBL=[['北京',39.90,116.41],['天津',39.13,117.20],['石家庄',38.04,114.51],['太原',37.87,112.55],['呼和浩特',40.82,111.75],
+['沈阳',41.80,123.43],['大连',38.91,121.61],['长春',43.82,125.32],['哈尔滨',45.80,126.53],['上海',31.23,121.47],
+['南京',32.06,118.80],['苏州',31.30,120.58],['无锡',31.57,120.30],['杭州',30.27,120.16],['宁波',29.87,121.55],
+['温州',28.00,120.70],['合肥',31.82,117.23],['福州',26.07,119.30],['厦门',24.48,118.09],['南昌',28.68,115.86],
+['济南',36.65,117.12],['青岛',36.07,120.38],['郑州',34.75,113.63],['武汉',30.59,114.31],['宜昌',30.69,111.29],
+['襄阳',32.01,112.12],['恩施',30.27,109.49],['荆州',30.33,112.24],['十堰',32.65,110.79],['长沙',28.23,112.94],
+['株洲',27.83,113.13],['广州',23.13,113.26],['深圳',22.54,114.06],['珠海',22.27,113.58],['佛山',23.02,113.12],
+['东莞',23.02,113.75],['南宁',22.82,108.37],['桂林',25.27,110.29],['海口',20.04,110.20],['三亚',18.25,109.51],
+['重庆',29.56,106.55],['成都',30.57,104.07],['绵阳',31.47,104.68],['贵阳',26.65,106.63],['昆明',25.04,102.71],
+['拉萨',29.65,91.14],['西安',34.34,108.94],['兰州',36.06,103.83],['西宁',36.62,101.78],['银川',38.49,106.23],
+['乌鲁木齐',43.83,87.62],['香港',22.32,114.17],['澳门',22.20,113.54],['台北',25.03,121.57],['洛阳',34.62,112.45],
+['唐山',39.63,118.18],['徐州',34.26,117.18],['常州',31.81,119.97],['南通',31.98,120.89],['绍兴',30.03,120.58],
+['金华',29.08,119.65],['嘉兴',30.75,120.76],['泉州',24.87,118.68],['烟台',37.46,121.45],['潍坊',36.71,119.16],
+['淄博',36.81,118.06],['临沂',35.10,118.36],['南阳',33.00,112.53],['开封',34.80,114.31],['赣州',25.83,114.93],
+['九江',29.71,116.00],['柳州',24.33,109.41],['遵义',27.73,106.93],['大理',25.61,100.27],['丽江',26.86,100.23],
+['咸阳',34.33,108.71],['宝鸡',34.36,107.24],['包头',40.66,109.84],['吉林',43.84,126.55],['大庆',46.59,125.10]];
+function nearestCity(lat,lon){
+  var best=null,bd=1e9;
+  for(var i=0;i<CITY_TBL.length;i++){
+    var c=CITY_TBL[i],dy=(lat-c[1])*111,dx=(lon-c[2])*111*Math.cos(lat*Math.PI/180);
+    var d=Math.sqrt(dx*dx+dy*dy);
+    if(d<bd){bd=d;best=c}
+  }
+  return best&&bd<90?best[0]:'';
+}
+
+var WMO={0:['晴','☀️'],1:['大部晴朗','🌤'],2:['多云','⛅'],3:['阴','☁️'],45:['有雾','🌫'],48:['雾凇','🌫'],
+ 51:['小毛雨','🌦'],53:['毛毛雨','🌦'],55:['密毛毛雨','🌦'],56:['冻毛毛雨','🌧'],57:['冻毛毛雨','🌧'],
+ 61:['小雨','🌧'],63:['中雨','🌧'],65:['大雨','🌧'],66:['冻雨','🌧'],67:['冻雨','🌧'],
+ 71:['小雪','🌨'],73:['中雪','🌨'],75:['大雪','❄️'],77:['米雪','🌨'],
+ 80:['阵雨','🌦'],81:['强阵雨','🌧'],82:['暴雨','⛈'],85:['阵雪','🌨'],86:['强阵雪','❄️'],
+ 95:['雷阵雨','⛈'],96:['雷暴伴冰雹','⛈'],99:['强雷暴','⛈']};
+var WX={cur:null,max:null,min:null,rain:0,wind:0,hum:0,feel:null,code:0,place:'',ts:0};
+function wxInfo(c){return WMO[c]||['天气不明','🌡']}
+function wxDress(t,rain,wind){
+  var s;
+  if(t>=30)s='短袖短裤或裙子，轻薄透气，注意防晒补水';
+  else if(t>=26)s='短袖薄衫就够，室内空调备一件薄外搭';
+  else if(t>=22)s='长袖 T 恤或薄衬衫，早晚可以加件针织';
+  else if(t>=18)s='薄外套或卫衣，里面穿长袖';
+  else if(t>=14)s='夹克加长裤，怕冷再加件薄毛衣';
+  else if(t>=10)s='厚一点的外套或大衣，里面穿毛衣';
+  else if(t>=5)s='棉服或薄羽绒，围巾可以带上';
+  else if(t>=0)s='羽绒服加厚裤，帽子手套别忘了';
+  else s='最厚的羽绒服，围巾帽子手套全套上';
+  if(rain>=50)s+='；有雨，记得带伞、穿防水的鞋';
+  else if(rain>=25)s+='；可能有零星小雨，包里放把折叠伞';
+  if(wind>=25)s+='；风大，外套挑防风的';
+  return s;
+}
+function wxWarm(t,rain){
+  if(rain>=50)return '今天有雨，出门带伞，路上慢一点。';
+  if(t<=5)return '天冷，手脚容易凉，出门前喝口热水。';
+  if(t>=30)return '天热，多喝水，别在太阳底下待太久。';
+  if(t<=12)return '早晚温差大，出门多穿一件不吃亏。';
+  return '天气还不错，适合出门走走，回来再背一组单词。';
+}
+function wxDraw(){
+  var box=$('wxShow');if(!box)return;
+  if(!WX.cur){box.innerHTML='<div class="wxMeta">还没拿到天气。点下面输入城市名试试，或者允许定位。</div>';return}
+  var c=wxInfo(WX.code),t=Math.round(WX.cur);
+  box.innerHTML=
+    '<div class="wxTop"><div class="wxIco">'+c[1]+'</div><div><div class="wxT">'+t+'<small>℃</small></div>'+
+    '<div class="wxMeta">'+c[0]+' · 体感 '+Math.round(WX.feel)+'℃</div></div></div>'+
+    '<div class="wxLine"><span>今日最高 / 最低</span><b>'+Math.round(WX.max)+'° / '+Math.round(WX.min)+'°</b></div>'+
+    '<div class="wxLine"><span>降水概率</span><b>'+WX.rain+'%</b></div>'+
+    '<div class="wxLine"><span>湿度 · 风速</span><b>'+WX.hum+'% · '+Math.round(WX.wind)+' km/h</b></div>'+
+    '<div class="wxBox"><b>今天穿什么</b><br>'+esc(wxDress(t,WX.rain,WX.wind))+'</div>'+
+    '<div class="wxBox" style="background:rgba(255,209,102,.1);border-color:rgba(255,209,102,.36)"><em>温馨提醒</em><br>'+esc(wxWarm(t,WX.rain))+'</div>';
+  if($('wxWhere'))$('wxWhere').textContent='位置：'+WX.place+' · '+new Date(WX.ts).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'})+' 更新';
+}
+function wxFetch(lat,lon,place){
+  var u='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+
+    '&current=temperature_2m,weather_code,apparent_temperature,wind_speed_10m,relative_humidity_2m'+
+    '&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FShanghai&forecast_days=1';
+  return fetch(u).then(function(r){return r.json()}).then(function(j){
+    var cu=j.current||{},dy=j.daily||{};
+    WX.cur=cu.temperature_2m;WX.code=cu.weather_code;WX.feel=cu.apparent_temperature;
+    WX.wind=cu.wind_speed_10m;WX.hum=cu.relative_humidity_2m;
+    WX.max=(dy.temperature_2m_max||[WX.cur])[0];WX.min=(dy.temperature_2m_min||[WX.cur])[0];
+    WX.rain=(dy.precipitation_probability_max||[0])[0]||0;
+    WX.place=place||'当前位置';WX.ts=Date.now();
+    try{localStorage.setItem('mlxd_wx',JSON.stringify({lat:lat,lon:lon,place:WX.place,t:WX.ts}))}catch(e){}
+    wxDraw();
+  });
+}
+function wxGeo(name){
+  var u='https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(name)+'&count=1&language=zh&format=json';
+  return fetch(u).then(function(r){return r.json()}).then(function(j){
+    var a=j.results&&j.results[0];if(!a)throw new Error('没找到这个城市');
+    var nm=(a.name||name)+(a.admin1&&a.admin1!==a.name?'·'+a.admin1:'');
+    return wxFetch(a.latitude,a.longitude,nm).then(function(){return nm});
+  });
+}
+var _wxT=null;
+function wxHint(txt,color){
+  var h=$('wxHint');if(!h)return;
+  h.textContent=txt||'';
+  h.style.color=color||'#ffd166';
+}
+function wxLocate(){
+  if($('wxWhere'))$('wxWhere').textContent='正在申请定位权限…';
+  wxHint('');
+  if(!navigator.geolocation){
+    if($('wxWhere'))$('wxWhere').textContent='这台设备不支持自动定位';
+    wxHint('可以直接在下面输入城市名');
+    wxDraw();return;
+  }
+  var weixin=/MicroMessenger/i.test(navigator.userAgent||'');
+  /* 先看系统权限状态，能提示就提示 */
+  try{
+    if(navigator.permissions&&navigator.permissions.query){
+      navigator.permissions.query({name:'geolocation'}).then(function(st){
+        if(st.state==='denied'){
+          wxHint('定位权限被拒绝了：到手机「设置」里给浏览器/微信打开定位，再点重新定位');
+        }else if(st.state==='prompt'){
+          wxHint('如果弹出「是否允许获取位置」，请点允许');
+        }
+      }).catch(function(){});
+    }
+  }catch(e){}
+  function done(pos){
+    var lat=pos.coords.latitude,lon=pos.coords.longitude;
+    var city=nearestCity(lat,lon);
+    var name=city?city:'当前位置';
+    if($('wxWhere'))$('wxWhere').textContent='已定位'+(city?' · '+city:'')+'，正在取天气…';
+    wxFetch(lat.toFixed(3),lon.toFixed(3),name).then(function(){
+      wxHint('定位成功'+(city?'（'+city+'附近）':''),'#7ee0a0');
+    }).catch(function(){
+      if($('wxWhere'))$('wxWhere').textContent='定位到了，但天气服务连不上';
+      wxHint('稍后再点「重新定位」，或输入城市名');
+      wxDraw();
+    });
+  }
+  function bad(e){
+    var msg=e&&e.code===1?'定位权限被拒绝':(e&&e.code===3?'定位超时':'定位失败');
+    if($('wxWhere'))$('wxWhere').textContent=msg;
+    if(e&&e.code===1){
+      wxHint(weixin?'微信里需要允许定位：右下角「我」→设置→隐私→位置信息，或在浏览器中打开':'到手机「设置」里给浏览器打开定位权限，再点重新定位');
+    }else{
+      wxHint('换个地方再点「重新定位」，或直接在下面输入城市名');
+    }
+    wxDraw();
+  }
+  function tryGeo(opt,cb){
+    try{navigator.geolocation.getCurrentPosition(done,function(e){cb(e)},{enableHighAccuracy:opt.hi,timeout:opt.t,maximumAge:300000})}
+    catch(err){cb({code:2})}
+  }
+  tryGeo({hi:true,t:12000},function(e1){
+    if(e1&&e1.code===1){bad(e1);return}
+    if($('wxWhere'))$('wxWhere').textContent='高精度没拿到，再试一次粗略定位…';
+    tryGeo({hi:false,t:15000},bad);
+  });
+}
+function wxOpen(){
+  if($('ovWx'))$('ovWx').classList.add('on');
+  clearTimeout(_wxT);
+  _wxT=setTimeout(function(){
+    if(!WX.cur&&$('wxWhere')&&/正在/.test($('wxWhere').textContent))
+      $('wxWhere').textContent='有点慢 · 可以输入城市名，或过会儿再点一次';
+    wxDraw();
+  },9000);
+  if(WX.cur&&Date.now()-WX.ts<30*60000){wxDraw();return}
+  var last=null;try{last=JSON.parse(localStorage.getItem('mlxd_wx')||'null')}catch(e){}
+  if(last&&last.lat){wxFetch(last.lat,last.lon,last.place).catch(function(){wxLocate()});return}
+  wxLocate();
+}
+function wxBind(){
+  if($('btnWx')&&!$('btnWx').dataset.b){$('btnWx').dataset.b='1';
+    $('btnWx').addEventListener('click',function(){sfxTap();wxOpen()});}
+  if($('wxReloc')&&!$('wxReloc').dataset.b){$('wxReloc').dataset.b='1';
+    $('wxReloc').addEventListener('click',function(){sfxTap();try{localStorage.removeItem('mlxd_wx')}catch(e){};wxLocate()});}
+  if($('wxClose')&&!$('wxClose').dataset.b){$('wxClose').dataset.b='1';
+    $('wxClose').addEventListener('click',function(){sfxTap();$('ovWx').classList.remove('on')});}
+  if($('wxCityGo')&&!$('wxCityGo').dataset.b){$('wxCityGo').dataset.b='1';
+    $('wxCityGo').addEventListener('click',function(){
+      var v=($('wxCityIn').value||'').trim();if(!v){toast('先写个城市名');return}
+      sfxTap();if($('wxWhere'))$('wxWhere').textContent='正在查 '+v+'…';
+      wxGeo(v).then(function(nm){toast('已切到 '+nm)}).catch(function(e){toast(e.message||'没查到，换个名字试试')});
+    });}
+  if($('wxCityIn')&&!$('wxCityIn').dataset.b){$('wxCityIn').dataset.b='1';
+    $('wxCityIn').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('wxCityGo').click()}});}
+  if($('tipX')&&!$('tipX').dataset.b){$('tipX').dataset.b='1';
+    $('tipX').addEventListener('click',function(){sfxTap();tipHide()});}
+  if($('tipPop')&&!$('tipPop').dataset.b){$('tipPop').dataset.b='1';
+    $('tipPop').addEventListener('click',function(e){if(e.target&&e.target.id==='tipPop')tipHide()});}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wxBind);else wxBind();
+window.addEventListener('load',wxBind);
+
+/* 温馨小提醒：进选角色前从天上落下来，5 秒自动收，也能点叉 */
+var _tipT=null;
+function tipBodyHtml(){
+  var d=new Date(),h=d.getHours();
+  var hi=h<6?'夜深了':h<9?'早上好':h<12?'上午好':h<14?'中午好':h<18?'下午好':'晚上好';
+  var out=[hi+'，欢迎回来。'];
+  if(WX.cur!=null){
+    var c=wxInfo(WX.code),t=Math.round(WX.cur);
+    var where=(WX.place&&WX.place!=='当前位置')?('今天'+esc(WX.place)):'今天你那边';
+    out.push(where+'<b>'+c[1]+c[0]+'</b>，'+t+'℃，'+esc(wxWarm(t,WX.rain)));
+    out.push('出门这样穿：'+esc(wxDress(t,WX.rain,WX.wind))+'。');
+  }else{
+    out.push('今天记得<b>多喝水、别久坐</b>，眼睛累了就看看窗外。');
+  }
+  out.push('这局的目标很简单：<b>一关一关来</b>，答错的词会自动进错题本。');
+  return out.join('<br>');
+}
+function tipHide(){
+  var p=$('tipPop');if(!p)return;
+  p.classList.remove('on');clearTimeout(_tipT);
+}
+function tipShow(){
+  var p=$('tipPop');if(!p)return;
+  $('tipBody').innerHTML=tipBodyHtml();
+  p.classList.add('on');
+  var c=$('tipCard');
+  if(c){c.style.animation='none';void c.offsetWidth;c.style.animation=''}
+  clearTimeout(_tipT);
+  _tipT=setTimeout(tipHide,5000);
+}
+function tipMaybe(){
+  var day=new Date().toDateString();
+  var last=null;try{last=localStorage.getItem('mlxd_tip_day')}catch(e){}
+  if(last===day)return;
+  try{localStorage.setItem('mlxd_tip_day',day)}catch(e){}
+  if(WX.cur==null){
+    var l=null;try{l=JSON.parse(localStorage.getItem('mlxd_wx')||'null')}catch(e){}
+    if(l&&l.lat){wxFetch(l.lat,l.lon,l.place).then(function(){tipShow()}).catch(function(){tipShow()})}
+    else tipShow();
+  }else tipShow();
+}
+
 $('btnEnter').addEventListener('click',function(){ac();sfxTap();openSelect()});
 $('btnGuide2').addEventListener('click',function(){sfxTap();toast('作战攻略');show('v-guide');$('guideScroll').scrollTop=0});
 $('btnStudy1').addEventListener('click',function(){ac();sfxTap();openStudy()});
@@ -3234,7 +3511,7 @@ var SHARE_URL='https://huyi7527.github.io/mlxd';
   var KEY='mlxd_notice_read';
   var CHANNELS=[
     {id:'update', ic:'📢', nm:'更新公告', sub:'版本改动的详细说明', msgs:[
-      {id:'2026-12-13-9', t:'v1.1 更新公告 · 2026-12-13 17:48:02', d:'今天 17:48',
+      {id:'2026-12-13-9', t:'v1.1 更新公告 · 2026-12-13 18:35:12', d:'今天 18:35',
        body:[
         ['<b>和昨天那版比，最大的变化是角色</b>','title'],
         ['昨天这版只有 <b>4 个角色</b>，现在是 <b>18 个</b>——这是这一轮最大的改动了。版本号还是 v1.1，12 关、679 词、满分 100 都没变。下面按“昨天是什么样、现在是什么样”逐块说。','b'],
@@ -3244,6 +3521,8 @@ var SHARE_URL='https://huyi7527.github.io/mlxd';
         ['<b>四、朗读</b><br>昨天错题本和译站一检测到设备没系统语音就直接报「不支持」，等于静音；而且中文音频是低采样格式，手机常常识别不了。现在中文先用手机自带语音念，念不出来再换在线发音，英文走有道真人发音；音源失败会自动重试，中文长句按标点分段读，播放器也挂进页面里。只有真的出声才提示「正在朗读」。','b'],
         ['<b>五、档案与记录</b><br>个人档案新增四级通过率（最好成绩、最近一次、正确率）和活动倒计时；头像可以从相册或拍照更换；每局结束的战绩能存成海报到本机，从右上角分享出去是邀请、不带分数。','b'],
         ['<b>六、首页</b><br>纪念日从零星几条补齐全年，并加入二十四节气；当天金色高亮，平时显示下一个纪念日还有几天。','b'],
+        ['<b>七、新增「今日天气」</b><br>首页多了一个「今日天气 · 穿衣提醒」按钮。点开会先申请定位权限（坐标只在本机换算，不上传），定位成功会显示城市名，例如「恩施」；拿不到高精度会自动再试一次粗略定位。面板里有当前温度、天气、体感、最高最低、降水概率、湿度风速，还有「今天穿什么」和「温馨提醒」两段。定位被拒绝会直接告诉你去哪儿开权限，也能点「重新定位」重试；不想开定位就输入城市名，查过一次会记住，下次打开更快。','b'],
+        ['<b>八、新增「温馨小提醒」</b><br>点「开始行动」进选择角色之前，会从天上落下一张小卡片：今天的天气、出门怎么穿，再加上一句这局的目标；5 秒自动收起，右上角叉号也能立刻关掉。同一天只在第一次进选角时出现。','b'],
         ['有想加的角色、功能或者遇到 bug，点「留言反馈」写给我，会直接发到开发者邮箱。','b']
        ]}
     ]},
@@ -3355,7 +3634,7 @@ function syncDiff(){
   Array.prototype.forEach.call(row.children,function(b){b.classList.toggle('on',b.dataset.d===DIFF)});
   if($('diffTip'))$('diffTip').textContent=DIFF_TIP[DIFF];
 }
-function openSelect(){buildChars();fillStrip();syncDiff();show('v-select')}
+function openSelect(){buildChars();fillStrip();syncDiff();show('v-select');try{tipMaybe()}catch(e){}}
 (function(){
   try{var d=localStorage.getItem('mlxd_diff');if(d==='easy'||d==='std'||d==='hard')DIFF=d}catch(e){}
   var row=$('diffRow');if(!row)return;
@@ -4712,5 +4991,31 @@ applyFs(FS);
 setTimeout(function(){try{menuSync()}catch(e){}},1200);
 
 </script>
+<!-- 天气 -->
+<div class="overlay" id="ovWx">
+  <div class="ov ovWx">
+    <h3 style="margin:0 0 2px">今日天气</h3>
+    <div class="wxMeta" id="wxWhere">正在定位…</div>
+    <div class="wxMeta" id="wxHint" style="color:#ffd166;margin-top:2px"></div>
+    <div id="wxShow" style="margin-top:8px"></div>
+    <div class="wxCity">
+      <input id="wxCityIn" placeholder="定位不准？输入城市名，如 恩施" />
+      <button id="wxCityGo">查</button>
+    </div>
+    <div class="btnRow" style="margin-top:14px">
+      <button class="cta ghost" id="wxReloc" style="margin-right:8px">重新定位</button>
+      <button class="cta ghost" id="wxClose">关闭</button>
+    </div>
+    <div class="wxMeta" style="margin-top:8px;font-size:10.5px">天气来自 open-meteo，建议仅供参考；定位只在本机使用，不会上传。</div>
+  </div>
+</div>
+
+<!-- 温馨小提醒 -->
+<div id="tipPop"><div id="tipCard">
+  <button id="tipX">✕</button>
+  <h4>✦ 温馨小提醒</h4>
+  <div class="tipBody" id="tipBody">—</div>
+  <div class="tipLine"><i></i></div>
+</div></div>
 </body>
 </html>
