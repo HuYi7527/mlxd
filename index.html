@@ -1283,6 +1283,13 @@ html[data-fs="s"] .ti{font-size:clamp(38px,11vw,76px)}
 #tipCard .tipLine i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--cyan2),var(--gold));transform-origin:left}
 #tipPop.on .tipLine i{animation:tipBar 5s linear forwards}
 @keyframes tipBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+
+/* ---------- 庄重纪念日：全站黑白 ---------- */
+html.mourn{filter:grayscale(1) contrast(1.03)}
+html.mourn #fx{opacity:.35}
+html.mourn #orbs i{opacity:.25}
+#mournNote{display:none;margin-top:8px;font-size:11px;letter-spacing:.12em;color:rgba(232,244,255,.62)}
+html.mourn #mournNote{display:block}
 </style>
 </head>
 <body>
@@ -3511,7 +3518,7 @@ var SHARE_URL='https://huyi7527.github.io/mlxd';
   var KEY='mlxd_notice_read';
   var CHANNELS=[
     {id:'update', ic:'📢', nm:'更新公告', sub:'版本改动的详细说明', msgs:[
-      {id:'2026-12-13-9', t:'v1.1 更新公告 · 2026-12-13 18:35:12', d:'今天 18:35',
+      {id:'2026-12-13-9', t:'v1.1 更新公告 · 2026-12-13 21:46:00', d:'今天 20:46',
        body:[
         ['<b>和昨天那版比，最大的变化是角色</b>','title'],
         ['昨天这版只有 <b>4 个角色</b>，现在是 <b>18 个</b>——这是这一轮最大的改动了。版本号还是 v1.1，12 关、679 词、满分 100 都没变。下面按“昨天是什么样、现在是什么样”逐块说。','b'],
@@ -3523,6 +3530,7 @@ var SHARE_URL='https://huyi7527.github.io/mlxd';
         ['<b>六、首页</b><br>纪念日从零星几条补齐全年，并加入二十四节气；当天金色高亮，平时显示下一个纪念日还有几天。','b'],
         ['<b>七、新增「今日天气」</b><br>首页多了一个「今日天气 · 穿衣提醒」按钮。点开会先申请定位权限（坐标只在本机换算，不上传），定位成功会显示城市名，例如「恩施」；拿不到高精度会自动再试一次粗略定位。面板里有当前温度、天气、体感、最高最低、降水概率、湿度风速，还有「今天穿什么」和「温馨提醒」两段。定位被拒绝会直接告诉你去哪儿开权限，也能点「重新定位」重试；不想开定位就输入城市名，查过一次会记住，下次打开更快。','b'],
         ['<b>八、新增「温馨小提醒」</b><br>点「开始行动」进选择角色之前，会从天上落下一张小卡片：今天的天气、出门怎么穿，再加上一句这局的目标；5 秒自动收起，右上角叉号也能立刻关掉。同一天只在第一次进选角时出现。','b'],
+        ['<b>九、庄重纪念日全站黑白</b><br>抗战胜利纪念日（9-3）、国家公祭日（12-13）、九一八（9-18）、七七（7-7）、烈士纪念日（9-30）、汶川地震（5-12）、日本投降日（8-15）、抗美援朝纪念日（10-25）、西安事变（12-12）、清明（4-4 / 4-5）当天，整站自动切成黑白调，首页纪念日卡片会多一行「今日全站黑白，以示悼念」；过了当天自动恢复原来的彩色，不用手动调。','b'],
         ['有想加的角色、功能或者遇到 bug，点「留言反馈」写给我，会直接发到开发者邮箱。','b']
        ]}
     ]},
@@ -3744,7 +3752,7 @@ var ANNIV={
  '7-7':['全民族抗战爆发纪念日','铭记历史，珍爱和平。','🕯'],
  '8-1':['中国人民解放军建军节','致敬最可爱的人。','🎖'],
  '8-15':['全国生态日','人与自然，本是一体。','🌏'],
- '9-3':['中国人民抗日战争胜利纪念日','铭记历史，吾辈自强。','🕊'],
+ '9-3':['中国人民抗日战争暨世界反法西斯战争胜利纪念日','铭记历史，吾辈自强。','🕊'],
  '9-10':['教师节','记得给老师发条消息。','🌷'],
  '9-18':['九一八事变纪念日','警钟长鸣，吾辈自强。','🔔'],
  '9-30':['烈士纪念日','山河无恙，因有人以身许国。','🕯'],
@@ -3825,6 +3833,25 @@ function annivToday(){
   }
   return null;
 }
+
+/* ---------- 庄重纪念日：整站黑白，过了当天自动还原 ---------- */
+var MOURN={'9-3':'中国人民抗日战争暨世界反法西斯战争胜利纪念日',
+ '12-13':'南京大屠杀死难者国家公祭日','9-18':'九一八事变纪念日','7-7':'七七事变纪念日',
+ '9-30':'烈士纪念日','5-12':'汶川地震纪念日','8-15':'日本宣布无条件投降纪念日',
+ '10-25':'抗美援朝纪念日','4-4':'清明','4-5':'清明','12-12':'西安事变纪念日'};
+function mournToday(){
+  var d=new Date(),k=(d.getMonth()+1)+'-'+d.getDate();
+  return MOURN[k]||'';
+}
+function applyMourn(){
+  var on=!!mournToday();
+  var root=document.documentElement;
+  if(on!==root.classList.contains('mourn'))root.classList.toggle('mourn',on);
+  return on;
+}
+applyMourn();
+setInterval(applyMourn,60000);
+
 function renderAnniv(){
   var box=$('anniv');if(!box)return;
   var d=new Date();
@@ -3832,7 +3859,8 @@ function renderAnniv(){
   if(a){
     box.className='anniv today';
     box.innerHTML='<div class="anGlow"></div><b><span class="anDot"></span>今日 · '+a[0]+'</b>'+
-      '<p>'+a[1]+'</p><i>'+(a[2]||'📅')+' 铭记 · 珍惜 · 好好生活</i>';
+      '<p>'+a[1]+'</p><i>'+(a[2]||'📅')+' 铭记 · 珍惜 · 好好生活</i>'+
+      '<div id="mournNote">今日全站黑白，以示悼念</div>';
     return;
   }
   var today=new Date(d.getFullYear(),d.getMonth(),d.getDate());
